@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PUBG META PC - by Aymzen</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F2A900">
+<meta name="description" content="Meta actual PUBG PC Update 44.1, mapas, llaves y secretos. By Aymzen - twitch.tv/aymzen">
+<link rel="icon" href="icon-512.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0F1115;color:#fff;padding-bottom:90px}
+header{position:sticky;top:0;background:#0F1115;border-bottom:2px solid #F2A900;padding:14px 16px;z-index:10;display:flex;gap:12px;align-items:center}
+header img{width:48px;height:48px;border-radius:12px}
+h1{font-size:19px;margin:0;line-height:1.1}h1 span{color:#F2A900}header p{margin:2px 0 0;color:#aaa;font-size:12px}
+main{padding:16px}.card{background:#1A1E26;border:1px solid #2A2F3A;border-radius:16px;padding:16px;margin-bottom:14px}
+.badge{display:inline-block;background:#F2A900;color:#000;font-weight:800;padding:4px 10px;border-radius:999px;font-size:12px}
+.badge.s{background:#F2A900}.badge.a{background:#2E9BFF;color:#fff}.badge.b{background:#555;color:#fff}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:15px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#14171D;border-top:1px solid #333;display:flex}
+.tabs button{flex:1;background:none;border:none;color:#aaa;padding:12px 2px;font-size:12px;font-weight:700;cursor:pointer}
+.tabs button.active{color:#F2A900}
+.weapon{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #222}
+.weapon:last-child{border:none}.weapon b{font-size:16px}.weapon small{color:#aaa;display:block;margin-top:3px}
+.btn{display:block;text-align:center;background:#9146FF;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin-top:12px}
+.btn2{display:block;text-align:center;background:#F2A900;color:#000;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;margin-top:10px}
+.key{border-left:4px solid #F2A900;padding-left:12px;margin:12px 0}
+label{display:flex;gap:10px;align-items:flex-start;background:#222835;padding:12px;border-radius:12px;margin-bottom:8px;font-size:14px}
+.hidden{display:none}
+h2{margin:6px 0 12px}h3{margin:14px 0 6px;color:#F2A900}
+</style>
+</head>
+<body>
+<header><img src="icon-512.png" alt="logo"><div><h1>PUBG META PC <span>by Aymzen</span></h1><p>Update 44.1 • PC / Consola • twitch.tv/aymzen</p></div></header>
+<main>
+<!-- INICIO -->
+<section id="tab-inicio">
+<div class="card"><span class="badge">META ACTUAL • UPDATE 44.1</span><h2>¿Qué jugar hoy?</h2><p>Se terminó la rotación LMG. M416 sigue siendo el rey del todo terreno.</p><p><b>Principiante:</b> M416 + UMP45<br><b>Agresivo:</b> M762 + DBS<br><b>Ranked:</b> M416 + Mini14<br><b>Sniper:</b> AWM + M416</p></div>
+<div class="card"><h2>Buscador</h2><input id="search" placeholder="Buscar arma: M416, AWM, M762..." oninput="filtrar()"><div id="searchResult"></div></div>
+<div class="card"><h2>Arma del día</h2><p><b>M416</b> — Bajo retroceso, 5.56, 0-200m. Compensador + Empuñadura vertical + Cargador ampliado + Mira 4x/6x.</p></div>
+</section>
+<!-- META -->
+<section id="tab-meta" class="hidden">
+<div class="card"><h2>Tier List PC</h2>
+<div><span class="badge s">S TIER</span><div class="weapon"><div><b>M416</b><small>AR 5.56 • Todo terreno • 0-200m • Clásico / Ranked</small></div></div><div class="weapon"><div><b>AWM</b><small>Sniper airdrop .300 • Atraviesa casco Lv3 • 200m+</small></div></div><div class="weapon"><div><b>MK14 EBR</b><small>DMR airdrop 7.62 • Ranked</small></div></div><div class="weapon"><div><b>Mini14</b><small>DMR 5.56 • Subió en 44.1 • Ranked</small></div></div><div class="weapon"><div><b>FAMAS</b><small>AR ráfaga • Comunidad RankedMeta</small></div></div></div>
+<div><span class="badge a">A TIER</span><div class="weapon"><div><b>Beryl M762</b><small>AR 7.62 • Más daño, retroceso fuerte • Cerca</small></div></div><div class="weapon"><div><b>Groza</b><small>AR airdrop • DPS brutal cerca</small></div></div><div class="weapon"><div><b>Kar98k</b><small>Sniper suelo • Benchmark</small></div></div><div class="weapon"><div><b>M24</b><small>Sniper 7.62</small></div></div><div class="weapon"><div><b>SLR</b><small>DMR 7.62</small></div></div><div class="weapon"><div><b>AUG</b><small>AR 5.56 • Estable</small></div></div><div class="weapon"><div><b>AKM</b><small>AR 7.62 • Daño alto</small></div></div><div class="weapon"><div><b>ACE32</b><small>AR 7.62</small></div></div></div>
+<div><span class="badge b">B TIER</span><div class="weapon"><div><b>SCAR-L</b><small>AR 5.56</small></div></div><div class="weapon"><div><b>SKS</b><small>DMR 7.62</small></div></div><div class="weapon"><div><b>UMP45</b><small>SMG • Cerca</small></div></div><div class="weapon"><div><b>Vector</b><small>SMG</small></div></div><div class="weapon"><div><b>MG3 / M249</b><small>LMG • Bajaron tras fin de rotación LMG</small></div></div></div>
+</div>
+<div class="card"><h2>Loadouts por modo</h2><p><b>Clásico Erangel:</b> M416 + Kar98k<br><b>Ranked:</b> M416 + Mini14<br><b>Agresivo:</b> M762 + DBS / Groza<br><b>Largo alcance:</b> M416 4x/6x + AWM</p></div>
+</section>
+<!-- MAPAS -->
+<section id="tab-mapas" class="hidden">
+<div class="card"><h2>Mapas PC</h2><p><b>Erangel 8x8</b> — Clásico. Mejor loot: Pochinki, Georgopol, Military Base, School, Rozhok.<br><br><b>Miramar 8x8</b> — Desierto. Pecado, El Pozo, Los Leones, Hacienda.<br><br><b>Vikendi 6x6</b> — Nieve. Castle, Dino Land, Cosmodrome.<br><br><b>Rondo 8x8</b> — Nuevo, urbano + campo.<br><br><b>Taego 8x8</b> — Regreso, Ho San.<br><br><b>Deston 8x8</b> — Vertical, tirolinas.<br><br><b>Karakin 2x2</b> — Rápido.<br><br><b>Paramo 3x3</b> — Volcán, dinámico.</p></div>
+<div class="card"><h2>Mejor arma por mapa</h2><p>Erangel: M416 + Kar98k<br>Miramar: M416 + M24 / SLR (largo alcance)<br>Vikendi: M416 + Mini14<br>Karakin: M762 + UMP45</p></div>
+</section>
+<!-- LLAVES -->
+<section id="tab-llaves" class="hidden">
+<div class="card"><h2>Llaves / Secretos PC</h2><p>En PC las llaves son <b>loot aleatorio del suelo</b>, de un solo uso. No tienen spawn fijo. Marcá los cuartos que ya abriste:</p>
+<div class="key"><b>ERANGEL — Secret Room Key</b><br>15 cuartos subterráneos. Entradas: BJ noroeste Georgopol, CK este Georgopol, EJ sur Severny, FI noroeste Stalber, GK este Yasnaya Polyana. Romper escotilla de madera con X roja, luego usar llave en puerta de acero. Loot: Lv3, miras 8x, a veces AWM/Groza.</div>
+<div class="key"><b>MIRAMAR — Secret Room Key</b><br>Cuartos en minas abandonadas desde Update 41.2 Mayo 2026.</div>
+<div class="key"><b>VIKENDI — Security Key</b><br>Cuartos secretos + cuevas.</div>
+<div class="key"><b>TAEGO / RONDO</b><br>Cuartos con loot reworkeado en 2026, ya en Ranked.</div>
+<label><input type="checkbox"> Erangel — BJ Georgopol</label>
+<label><input type="checkbox"> Erangel — CK Georgopol</label>
+<label><input type="checkbox"> Erangel — EJ Severny</label>
+<label><input type="checkbox"> Erangel — FI Stalber</label>
+<label><input type="checkbox"> Erangel — GK Yasnaya</label>
+<label><input type="checkbox"> Miramar — Mina abandonada</label>
+<label><input type="checkbox"> Vikendi — Security Key</label>
+</div>
+</section>
+<!-- REDES -->
+<section id="tab-redes" class="hidden">
+<div class="card"><h2>Aymzen</h2><p>PUBG META PC — Streams, guías y meta actual</p><a class="btn" href="https://www.twitch.tv/aymzen" target="_blank">▶ Ver en Twitch</a><p style="text-align:center;color:#aaa">twitch.tv/aymzen</p><p>Seguime en vivo para ver estos loadouts en partida, Ranked y secretos en Erangel / Miramar.</p></div>
+<div class="card"><h2>Próximos streams</h2><p>• Ranked Erangel<br>• Secret Rooms en vivo<br>• Review Meta Update 44.1</p></div>
+<div class="card"><h2>Instalar app</h2><p>En Chrome: ⋮ &gt; Agregar a pantalla principal / Instalar app. Queda como app de Android.</p><a class="btn2" href="https://github.com/aymzen-twitch/pubg-meta-aymzen/releases" target="_blank">Descargar APK en GitHub</a></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" onclick="show('inicio',this)">🏠<br>INICIO</button>
+<button onclick="show('meta',this)">🔫<br>META</button>
+<button onclick="show('mapas',this)">🗺️<br>MAPAS</button>
+<button onclick="show('llaves',this)">🔑<br>LLAVES</button>
+<button onclick="show('redes',this)">❤️<br>REDES</button>
+</nav>
+<script>
+function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
+function filtrar(){var q=document.getElementById('search').value.toLowerCase();var r=document.getElementById('searchResult');if(!q){r.innerHTML='';return}var armas={'m416':'S Tier - AR todo terreno','awm':'S Tier - Sniper airdrop','m762':'A Tier - Daño alto','groza':'A Tier - Airdrop cerca','kar98k':'A Tier - Sniper suelo','mini14':'S Tier - DMR Ranked','mk14':'S Tier - DMR airdrop','ump45':'B Tier - SMG cerca'};var out='';for(var k in armas){if(k.includes(q)) out+='<p><b>'+k.toUpperCase()+'</b> — '+armas[k]+'</p>'};r.innerHTML=out||'<p>No encontrada, probá con M416, AWM, M762</p>'}
+if('serviceWorker' in navigator){/* PWA sin SW para GitHub Pages simple */}
+</script>
+</body>
+</html>
