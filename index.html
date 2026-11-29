@@ -55,29 +55,28 @@ h2{margin:6px 0 12px}h3{margin:14px 0 6px;color:#F2A900}
 </section>
 <!-- LLAVES -->
 <section id="tab-llaves" class="hidden">
-<div class="card"><h2>🔑 Llaves / Secretos PC</h2><p>En PC las llaves son <b>loot aleatorio del suelo</b>, un solo uso. Elegí un mapa y tocá el punto en el mapa para ver dónde está cada cuarto secreto.</p>
+<div class="card"><h2>🔑 Llaves / Secretos PC</h2><p>Elegí un mapa y mirá la imagen real con las ubicaciones. Tocá <b>Ver a pantalla completa</b> para hacer zoom.</p>
 <label style="background:#111">🗺️ Elegí mapa:
-<select id="mapSelect" onchange="cambiarMapa()" style="width:100%;padding:12px;margin-top:8px;background:#222;color:#fff;border:1px solid #444;border-radius:10px;font-size:15px">
-<option value="erangel">Erangel — 15 cuartos</option>
-<option value="miramar">Miramar — Minas abandonadas</option>
-<option value="vikendi">Vikendi — Security Key</option>
-<option value="rondo">Rondo — Cuartos rework 2026</option>
-<option value="taego">Taego — Cuartos Ranked</option>
+<select id="mapSelect" onchange="cambiarMapa()" style="width:100%;padding:12px;margin-top:8px;background:#222;color:#fff;border:1px solid #444;border-radius:10px;font-size:16px">
+<option value="erangel">Erangel — Secret Room Key (15 cuartos)</option>
+<option value="taego">Taego — Secret Room (15 cuartos)</option>
+<option value="vikendi">Vikendi — Secret Key Locations (verde)</option>
+<option value="rondo">Rondo — Security Key Card (rojo) / Room (azul)</option>
+<option value="paramo">Paramo — Secret Room (rosa)</option>
 </select></label>
-<div id="mapPreview" style="background:#1E2A1E;border:2px solid #F2A900;border-radius:16px;padding:12px;margin-top:12px;position:relative;min-height:300px;overflow:hidden">
-<div style="text-align:center;color:#aaa;font-size:12px;margin-bottom:8px">👆 TOCÁ UN PUNTO AMARILLO PARA VER EL CUARTO</div>
-<svg viewBox="0 0 300 300" style="width:100%;height:auto;background:#2A3A2A;border-radius:12px" id="mapSvg"></svg>
-<div id="keyDetail" style="background:#0F1115;border:1px solid #F2A900;border-radius:12px;padding:12px;margin-top:10px"><b>👉 Tocá un punto del mapa</b><br><small>Te muestra: qué llave, dónde está la puerta, cómo abrir y qué loot hay.</small></div>
+<div id="mapPreview" style="margin-top:12px;border:2px solid #F2A900;border-radius:16px;overflow:hidden;background:#000">
+<img id="mapImg" src="mapa-erangel.png" style="width:100%;display:block" alt="Mapa con llaves">
 </div>
+<div id="mapLeyenda" style="background:#0F1115;border:1px solid #F2A900;border-radius:12px;padding:12px;margin-top:10px;font-size:14px"></div>
+<a id="mapFull" href="mapa-erangel.png" target="_blank" style="display:block;text-align:center;background:#F2A900;color:#000;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:10px">🔍 Ver a pantalla completa / Zoom</a>
 <div style="margin-top:12px">
-<label><input type="checkbox"> Erangel — BJ Georgopol</label>
-<label><input type="checkbox"> Erangel — CK Georgopol</label>
-<label><input type="checkbox"> Erangel — EJ Severny</label>
-<label><input type="checkbox"> Erangel — FI Stalber</label>
-<label><input type="checkbox"> Erangel — GK Yasnaya</label>
-<label><input type="checkbox"> Miramar — Mina abandonada</label>
-<label><input type="checkbox"> Vikendi — Security Key</label>
+<label><input type="checkbox"> Erangel — Georgopol / Severny / Yasnaya / Pochinki</label>
+<label><input type="checkbox"> Taego — Ho San / School / Airport / Shipyard</label>
+<label><input type="checkbox"> Vikendi — Castle / Dino Land / Cosmodrome</label>
+<label><input type="checkbox"> Rondo — Ripton / Buxi / Sancarna / Holston Meadows</label>
+<label><input type="checkbox"> Paramo — Capaco / Atahul / Helipad / Makalpa</label>
 </div>
+<p style="color:#aaa;font-size:12px">Imágenes de referencia de la comunidad PUBG. Las llaves salen como loot aleatorio del suelo, un solo uso.</p>
 </div>
 </section>
 <!-- REDES -->
@@ -98,39 +97,14 @@ h2{margin:6px 0 12px}h3{margin:14px 0 6px;color:#F2A900}
 function show(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo(0,0)}
 function filtrar(){var q=document.getElementById('search').value.toLowerCase();var r=document.getElementById('searchResult');if(!q){r.innerHTML='';return}var armas={'m416':'S Tier - AR todo terreno','awm':'S Tier - Sniper airdrop','m762':'A Tier - Daño alto','groza':'A Tier - Airdrop cerca','kar98k':'A Tier - Sniper suelo','mini14':'S Tier - DMR Ranked','mk14':'S Tier - DMR airdrop','ump45':'B Tier - SMG cerca'};var out='';for(var k in armas){if(k.includes(q)) out+='<p><b>'+k.toUpperCase()+'</b> — '+armas[k]+'</p>'};r.innerHTML=out||'<p>No encontrada, probá con M416, AWM, M762</p>'}
 
-var MAPS={
-erangel:{name:"Erangel",points:[
-{x:70,y:70,t:"BJ — Noroeste Georgopol",d:"Llave: Secret Room Key (loot aleatorio). Puerta: subterránea al noroeste de Georgopol. Cómo abrir: romper escotilla de madera con X roja, luego llave en puerta de acero. Loot: chaleco Lv3, mira 8x, a veces AWM/Groza."},
-{x:130,y:80,t:"CK — Este Georgopol",d:"Llave: Secret Room Key. Puerta: al este de Georgopol, entrada subterránea. Romper escotilla, usar llave. Loot: armas full, miras, casco Lv3."},
-{x:180,y:60,t:"EJ — Sur Severny",d:"Llave: Secret Room Key. Puerta: al sur de Severny. Cuidado: zona abierta, llegá por la colina. Loot: DMR + mira 6x."},
-{x:90,y:180,t:"FI — Noroeste Stalber",d:"Llave: Secret Room Key. Puerta: noroeste de Stalber, en el campo. Entrada escondida entre árboles."},
-{x:220,y:150,t:"GK — Este Yasnaya Polyana",d:"Llave: Secret Room Key. Puerta: este de Yasnaya, cerca de la ruta. Loot: caja fuerte + armas."},
-{x:150,y:220,t:"Sosnovka Military Base",d:"Llave: Secret Room Key. 3 cuartos en la base: barracas, admin y depósito. La zona más caliente, vení con squad."},
-{x:60,y:240,t:"Pochinki — Iglesia / Subsuelo",d:"Llave: Secret Room Key. Cuarto bajo Pochinki. Entrada subterránea cerca de la iglesia."}
-]},
-miramar:{name:"Miramar",points:[
-{x:80,y:80,t:"Mina Norte — El Pozo",d:"Llave: Secret Room Key (Update 41.2). Cuarto dentro de mina abandonada. Entrada por túnel, linterna recomendada."},
-{x:200,y:120,t:"Mina Este — Los Leones",d:"Llave: Secret Room Key. Mina abandonada al este. Loot: sniper + mira 8x."},
-{x:140,y:220,t:"Mina Sur — Hacienda",d:"Llave: Secret Room Key. Entrada por cueva al sur de Hacienda."}
-]},
-vikendi:{name:"Vikendi",points:[
-{x:100,y:100,t:"Castle — Security Key",d:"Llave: Security Key. Cuarto en Castle. Entrada por sótano."},
-{x:200,y:180,t:"Dino Land — Cueva",d:"Llave: Security Key. Cueva + cuarto secreto en Dino Land."},
-{x:140,y:240,t:"Cosmodrome",d:"Llave: Security Key. Cuarto en zona Cosmodrome."}
-]},
-rondo:{name:"Rondo",points:[
-{x:90,y:110,t:"Rondo Centro",d:"Llave: Secret Room Key. Loot reworkeado 2026. Entrada subterránea en zona urbana."},
-{x:210,y:200,t:"Rondo Este",d:"Llave: Secret Room Key. Cuarto en este del mapa, ideal para rotar a zona."}
-]},
-taego:{name:"Taego",points:[
-{x:110,y:90,t:"Taego — Ho San",d:"Llave: Secret Room Key. Cuarto en Ho San, ya en Ranked."},
-{x:190,y:190,t:"Taego — Sur",d:"Llave: Secret Room Key. Loot reworkeado 2026."}
-]}
-};
-function cambiarMapa(){var m=document.getElementById('mapSelect').value;var data=MAPS[m];var svg=document.getElementById('mapSvg');var s='<text x="10" y="20" fill="#F2A900" font-size="14" font-weight="bold">'+data.name.toUpperCase()+'</text>';data.points.forEach(function(p,i){s+='<g onclick="mostrarPunto(\''+m+'\','+i+')" style="cursor:pointer"><circle cx="'+p.x+'" cy="'+p.y+'" r="14" fill="#F2A900" opacity="0.3"/><circle cx="'+p.x+'" cy="'+p.y+'" r="7" fill="#F2A900" stroke="#000" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y-16)+'" fill="#fff" font-size="9" text-anchor="middle">'+(i+1)+'</text></g>'});svg.innerHTML=s;document.getElementById('keyDetail').innerHTML='<b>👉 Tocá un punto del mapa</b><br><small>'+data.points.length+' ubicaciones en '+data.name+'</small>';}
-function mostrarPunto(m,i){var p=MAPS[m].points[i];document.getElementById('keyDetail').innerHTML='<b>📍 '+p.t+'</b><br><br>'+p.d+'<br><br><span style="color:#F2A900">✅ Marcá el checkbox abajo cuando la abras</span>';}
-setTimeout(cambiarMapa,300);
 
+var MAPS_IMG={erangel:{img:"mapa-erangel.png",ley:"<b>ERANGEL — 15 cuartos</b><br>🟡 Círculo amarillo = Secret Room.<br><b>Cómo abrir:</b> Romper escotilla de madera con X roja, usar Secret Room Key en puerta de acero.<br><b>Loot:</b> Chaleco Lv3, mira 8x, a veces AWM / Groza.<br><b>Zonas clave:</b> Georgopol, Severny, Yasnaya, Pochinki, Sosnovka Military Base."},
+taego:{img:"mapa-taego.png",ley:"<b>TAEGO — Secret Room Locations</b><br>🟡 Círculo amarillo = Secret Room.<br><b>Zonas clave:</b> Wol Song, Ho San Prison, School, Song Am, Airport, Shipyard, Oh Hyang.<br><b>Loot:</b> Armas full, miras, Lv3."},
+vikendi:{img:"mapa-vikendi.jpg",ley:"<b>VIKENDI — Secret Key Locations</b><br>🟢 Círculo verde = Secret Key Location.<br>🟡 Triángulo oso = Bear Cave.<br><b>Zonas clave:</b> Castle, Dino Land, Cosmodrome, Deka Mesto, Lumber Yard.<br><b>Llave:</b> Security Key / Secret Key."},
+rondo:{img:"mapa-rondo.png",ley:"<b>RONDO — Security Key</b><br>🔴 Pin rojo = Security Key Card (dónde cae la llave).<br>🔵 Pin azul = Security Room / Truck (dónde la usás).<br><b>Zonas clave:</b> Ripton, Buxi, Sancarna, Holston Meadows, Wind Farm, Carpenter's End."},
+paramo:{img:"mapa-paramo.png",ley:"<b>PARAMO — Secret Room</b><br>🩷 Círculo rosa + flecha = Secret Room.<br><b>Zonas clave:</b> Capaco, Atahul, Helipad, Makalpa, Lab.<br><b>Tip:</b> Paramo es chico, rotá rápido, los cuartos están en las afueras."}};
+function cambiarMapa(){var m=document.getElementById('mapSelect').value;var d=MAPS_IMG[m];document.getElementById('mapImg').src=d.img;document.getElementById('mapFull').href=d.img;document.getElementById('mapLeyenda').innerHTML=d.ley;}
+setTimeout(cambiarMapa,200);
 if('serviceWorker' in navigator){/* PWA sin SW para GitHub Pages simple */}
 </script>
 </body>
