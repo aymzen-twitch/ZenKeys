@@ -16,7 +16,7 @@ h1{margin:8px 0 2px;color:#F2A900;letter-spacing:2px} .sub{color:#ccc;font-size:
 .guide{background:#14181B;border-radius:16px;padding:16px;margin-top:16px}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;flex-direction:column;z-index:99;padding-top:env(safe-area-inset-top)} .topbar{padding-top:44px!important;padding-bottom:10px;background:rgba(0,0,0,.6);position:sticky;top:0;z-index:10}
 #lightbox.open{display:flex}#lb-img{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:none}
-#lb-img img{max-width:none;transition:transform .2s;transform-origin:center}
+#lb-img img{max-width:none;transition:transform .15s ease;transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform}
 .controls{display:flex;gap:10px;justify-content:center;padding:12px}.controls button{padding:12px 18px;border-radius:10px;border:0;font-size:18px;font-weight:800;background:#F2A900}
 .topbar{display:flex;justify-content:space-between;padding:8px}
 
@@ -46,11 +46,51 @@ h1{margin:8px 0 2px;color:#F2A900;letter-spacing:2px} .sub{color:#ccc;font-size:
 const maps=[["Erangel","erangel.png"],["Miramar","miramar.png"],["Taego","taego.png"],["Rondo","rondo.png"],["Paramo","paramo.png"],["Deston","deston.png"],["Vikendi","vikendi.png"]];
 function render(f="all"){const g=document.getElementById("galeria");g.innerHTML="";maps.filter(m=>f==="all"||m[0]===f).forEach(m=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<img src="${m[1]}" onclick="openLb('${m[1]}','${m[0]}')"><div class="info"><h2>${m[0]}</h2><div class="hint">Círculos rosas = ubicación de las llaves • Tocá para hacer zoom 🔍</div></div>`;g.appendChild(d)})}
 document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.f)});
-let scale=1;function openLb(src,title){document.getElementById("lbImg").src=src;document.getElementById("lb-title").textContent=title;document.getElementById("lightbox").classList.add("open");resetZoom()}
+let scale=1, tx=0, ty=0;
+const lbImg=document.getElementById("lbImg"), lbBox=document.getElementById("lb-img");
+function clampPan(){
+  if(scale<=1){ tx=0; ty=0; return; }
+  const r=lbBox.getBoundingClientRect(), w=lbImg.naturalWidth||r.width, h=lbImg.naturalHeight||r.height;
+  // La imagen se muestra ajustada al ancho/alto del visor, así que calculamos el tamaño visible base
+  const base=Math.min(r.width/w, r.height/h), dw=w*base*scale, dh=h*base*scale;
+  const maxX=Math.max(0,(dw-r.width)/2), maxY=Math.max(0,(dh-r.height)/2);
+  tx=Math.max(-maxX,Math.min(maxX,tx)); ty=Math.max(-maxY,Math.min(maxY,ty));
+}
+function applyZoom(){
+  clampPan();
+  lbImg.style.transform=`translate(${tx}px, ${ty}px) scale(${scale})`;
+  lbImg.style.maxWidth=scale>1?"none":"100%";
+  lbImg.style.margin="auto";
+}
+function openLb(src,title){lbImg.src=src;document.getElementById("lb-title").textContent=title;document.getElementById("lightbox").classList.add("open");resetZoom()}
 function closeLb(){document.getElementById("lightbox").classList.remove("open")}
-function zoom(d){scale=Math.max(1,Math.min(4,scale+d));document.getElementById("lbImg").style.transform=`scale(${scale})`;document.getElementById("lbImg").style.maxWidth=scale>1?"none":"100%"}
-function resetZoom(){scale=1;const img=document.getElementById("lbImg");img.style.transform="scale(1)";img.style.width="";img.style.maxWidth="100%";const c=document.getElementById("lb-img");c.scrollTop=0;c.scrollLeft=0;}
-document.getElementById("lbImg").ondblclick=()=>{scale=scale===1?2:1;document.getElementById("lbImg").style.transform=`scale(${scale})`;document.getElementById("lbImg").style.maxWidth=scale>1?"none":"100%"}
+function zoom(d){scale=Math.max(1,Math.min(5,scale+d));applyZoom()}
+function resetZoom(){scale=1;tx=0;ty=0;applyZoom();lbBox.scrollTop=0;lbBox.scrollLeft=0;}
+// Doble toque: acerca al 2.5x, otro doble toque vuelve a 1x
+lbImg.ondblclick=(e)=>{ e.preventDefault(); if(scale>1){ resetZoom(); } else { scale=2.5; tx=0; ty=0; applyZoom(); } };
+// Arrastre libre + pinch con 2 dedos
+const pointers=new Map(); let lastX=0,lastY=0,lastDist=0,lastMidX=0,lastMidY=0;
+lbBox.addEventListener("pointerdown",e=>{ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); lbBox.setPointerCapture(e.pointerId);
+  if(pointers.size===1){ lastX=e.clientX; lastY=e.clientY; }
+  if(pointers.size===2){ const pts=[...pointers.values()]; lastDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y); lastMidX=(pts[0].x+pts[1].x)/2; lastMidY=(pts[0].y+pts[1].y)/2; }
+});
+lbBox.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId)) return;
+  const prev=pointers.get(e.pointerId); pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){
+    if(scale>1){ tx+=e.clientX-lastX; ty+=e.clientY-lastY; applyZoom(); }
+    lastX=e.clientX; lastY=e.clientY;
+  } else if(pointers.size===2){
+    const pts=[...pointers.values()], dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y), midX=(pts[0].x+pts[1].x)/2, midY=(pts[0].y+pts[1].y)/2;
+    if(lastDist>0){ scale=Math.max(1,Math.min(5,scale*(dist/lastDist))); tx+=midX-lastMidX; ty+=midY-lastMidY; applyZoom(); }
+    lastDist=dist; lastMidX=midX; lastMidY=midY;
+  }
+});
+const endPointer=e=>{ pointers.delete(e.pointerId); if(pointers.size<2) lastDist=0; };
+lbBox.addEventListener("pointerup",endPointer); lbBox.addEventListener("pointercancel",endPointer);
+// Rueda del mouse para zoom en PC
+lbBox.addEventListener("wheel",e=>{ e.preventDefault(); zoom(e.deltaY<0?0.3:-0.3); },{passive:false});
+lbImg.addEventListener("dragstart",e=>e.preventDefault());
 
 // Splash ZenKeys: barra animada + salida suave
 (function(){
