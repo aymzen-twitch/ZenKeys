@@ -9,7 +9,7 @@
 header{text-align:center;padding:12px 0}header img{width:190px;max-width:80vw;display:block;margin:0 auto}
 h1{margin:8px 0 2px;color:#F2A900;letter-spacing:2px} .sub{color:#ccc;font-size:13px}
 .btn{display:block;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:800;margin:10px 0}
-.btn-orange{background:#F2A900;color:#000}.btn-twitch{background:#9146FF;color:#fff}
+.btn-orange{background:#F2A900;color:#000}.btn-download{background:#39FF14;color:#000}.btn-row{display:flex;gap:10px}.btn-row .btn{flex:1;margin:10px 0}.btn-twitch{background:#9146FF;color:#fff}
 .filters{display:flex;gap:8px;overflow:auto;padding:8px 0}.filters button{white-space:nowrap;background:#1c2225;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:999px;cursor:pointer}.filters button.active{background:#F2A900;color:#000}
 .card{background:#14181B;border:1px solid #2a2f33;border-radius:16px;overflow:hidden;margin:14px 0}
 .card img{width:100%;display:block;cursor:zoom-in}.card .info{padding:12px}.card h2{margin:0;color:#F2A900}.hint{color:#aaa;font-size:12px}
@@ -32,14 +32,14 @@ h1{margin:8px 0 2px;color:#F2A900;letter-spacing:2px} .sub{color:#ccc;font-size:
 <div id="splash" aria-hidden="true"><div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div><div class="splash-text">• LOADING...</div><div class="splash-pct" id="splashPct">0%</div></div>
 <div class="wrap">
 <header><img src="logo.png" alt="AYMZEN"><h1>ZenKeys</h1><div class="sub">UBICACIÓN DE LAS LLAVES • by AYMZEN</div></header>
-<a class="btn btn-twitch" href="https://www.twitch.tv/aymzen" target="_blank">💜 VERME EN VIVO EN TWITCH • @aymzen</a>
+<div class="btn-row"><a class="btn btn-twitch" href="https://www.twitch.tv/aymzen" target="_blank">💜 VERME EN VIVO EN TWITCH • @aymzen</a><a class="btn btn-download" href="https://www.mediafire.com/file/ycmdxv3fvv4scsa/ZenKeys.apk/file" target="_blank" rel="noopener">⬇️ DESCARGAR APP</a></div>
 <a class="btn btn-orange" href="#mapas">VER MAPAS ↓</a>
 <div id="mapas" class="filters">
 <button class="active" data-f="all">Todos</button><button data-f="Erangel">Erangel</button><button data-f="Miramar">Miramar</button><button data-f="Taego">Taego</button><button data-f="Rondo">Rondo</button><button data-f="Paramo">Paramo</button><button data-f="Deston">Deston</button><button data-f="Vikendi">Vikendi</button>
 </div>
 <div id="galeria"></div>
 <div class="guide"><h3>Guía</h3><p>Los círculos rosas en cada mapa marcan dónde salen las llaves. Las llaves abren cuartos secretos con buen loot. Tocá la imagen para hacer zoom y ver los círculos en detalle.</p>
-<a class="btn btn-twitch" href="https://www.twitch.tv/aymzen" target="_blank">💜 VERME EN VIVO EN TWITCH</a></div>
+<div class="btn-row"><a class="btn btn-twitch" href="https://www.twitch.tv/aymzen" target="_blank">💜 VERME EN VIVO EN TWITCH</a><a class="btn btn-download" href="https://www.mediafire.com/file/ycmdxv3fvv4scsa/ZenKeys.apk/file" target="_blank" rel="noopener">⬇️ DESCARGAR APP</a></div></div>
 </div>
 <div id="lightbox"><div class="topbar"><span id="lb-title"></span><button onclick="closeLb()" style="background:#fff;border:0;border-radius:8px;padding:8px 12px">✕ Cerrar</button></div><div id="lb-img"><img id="lbImg" src=""></div><div style="text-align:center;color:#aaa;font-size:12px">Pellizcá para hacer zoom • Doble toque para acercar</div><div class="controls"><button onclick="zoom(-0.5)">−</button><button onclick="zoom(0.5)">+</button><button onclick="resetZoom()">Ver completo</button></div></div>
 <script>
