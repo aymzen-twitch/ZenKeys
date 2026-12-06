@@ -19,7 +19,18 @@ h1{margin:8px 0 2px;color:#F2A900;letter-spacing:2px} .sub{color:#ccc;font-size:
 #lb-img img{max-width:none;transition:transform .2s;transform-origin:center}
 .controls{display:flex;gap:10px;justify-content:center;padding:12px}.controls button{padding:12px 18px;border-radius:10px;border:0;font-size:18px;font-weight:800;background:#F2A900}
 .topbar{display:flex;justify-content:space-between;padding:8px}
-</style></head><body><div class="wrap">
+
+/* --- PANTALLA DE CARGA ZENKEYS --- */
+#splash{position:fixed;inset:0;z-index:9999;background:#050208 url('splash-zenkeys.png') center center/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:calc(28px + env(safe-area-inset-bottom)) 24px 34px;transition:opacity .6s ease, visibility .6s}
+#splash::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,transparent 32%);pointer-events:none}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-bar{position:relative;z-index:2;width:min(320px,82vw);height:10px;border:2px solid #39FF14;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.55);box-shadow:0 0 22px rgba(168,85,247,.65)}
+.splash-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#A855F7,#C084FC,#fff);box-shadow:0 0 18px #A855F7;transition:width .25s ease}
+.splash-text{position:relative;z-index:2;margin-top:12px;color:#D8B4FE;letter-spacing:5px;font-size:13px;font-weight:800;text-shadow:0 0 14px #A855F7}
+.splash-pct{position:relative;z-index:2;margin-top:4px;color:#fff;font-size:11px;letter-spacing:2px;opacity:.8}
+</style></head><body>
+<div id="splash" aria-hidden="true"><div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div><div class="splash-text">• LOADING...</div><div class="splash-pct" id="splashPct">0%</div></div>
+<div class="wrap">
 <header><img src="logo.png" alt="AYMZEN"><h1>ZenKeys</h1><div class="sub">UBICACIÓN DE LAS LLAVES • by AYMZEN</div></header>
 <a class="btn btn-twitch" href="https://www.twitch.tv/aymzen" target="_blank">💜 VERME EN VIVO EN TWITCH • @aymzen</a>
 <a class="btn btn-orange" href="#mapas">VER MAPAS ↓</a>
@@ -40,5 +51,17 @@ function closeLb(){document.getElementById("lightbox").classList.remove("open")}
 function zoom(d){scale=Math.max(1,Math.min(4,scale+d));document.getElementById("lbImg").style.transform=`scale(${scale})`;document.getElementById("lbImg").style.maxWidth=scale>1?"none":"100%"}
 function resetZoom(){scale=1;const img=document.getElementById("lbImg");img.style.transform="scale(1)";img.style.width="";img.style.maxWidth="100%";const c=document.getElementById("lb-img");c.scrollTop=0;c.scrollLeft=0;}
 document.getElementById("lbImg").ondblclick=()=>{scale=scale===1?2:1;document.getElementById("lbImg").style.transform=`scale(${scale})`;document.getElementById("lbImg").style.maxWidth=scale>1?"none":"100%"}
+
+// Splash ZenKeys: barra animada + salida suave
+(function(){
+  const splash=document.getElementById('splash'), fill=document.getElementById('splashFill'), pct=document.getElementById('splashPct');
+  let p=0; const t=setInterval(()=>{
+    p=Math.min(100, p + Math.random()*18 + 6);
+    if(fill) fill.style.width=p+'%';
+    if(pct) pct.textContent=Math.floor(p)+'%';
+    if(p>=100){ clearInterval(t); setTimeout(()=>{ splash.classList.add('hide'); setTimeout(()=>splash.remove(),700); },350); }
+  },180);
+})();
+
 render();
 </script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}</script></body></html>
