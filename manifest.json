@@ -2,25 +2,25 @@
   "name": "ZenKeys - Ubicación de las Llaves",
   "short_name": "ZenKeys",
   "description": "Ubicación de las llaves • by AYMZEN",
-  "start_url": "./index-con-splash.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0E1113",
   "theme_color": "#0E1113",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192-v2.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512-v2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
